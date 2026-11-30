@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- =========================================================
+       ЗАГОЛОВОК И OPEN GRAPH (ДЛЯ КРАСИВОЙ ССЫЛКИ В ПОЧТЕ И МЕССЕНДЖЕРАХ)
+       ЗАМЕНИТЕ данные в content="..." на свои
+       ========================================================= -->
+  <title>50 лет вместе — Юбилейная спартакиада | [Название компании]</title>
+  <meta name="description" content="Приглашаем на праздничный турнир по бильярду и боулингу в честь 50-летия [Название компании]!">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="50 лет [Название компании] — Юбилейная спартакиада!">
+  <meta property="og:description" content="Бильярд, боулинг, фуршет и отличная компания. Подтвердите участие на странице приглашения!">
+  <!-- Если выложите сайт в сеть, можно указать прямую ссылку на картинку-баннер для соцсетей:
+  <meta property="og:image" content="https://ваш-сайт.ru/preview.jpg"> -->
+
+  <!-- Подключение современного шрифта (с надежным системным резервом, если нет интернета) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ И СТИЛИ
+       ========================================================= */
+    :root {
+      --bg-dark: #0a0f1c;
+      --bg-surface: #131b2e;
+      --bg-card: #19233a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      
+      /* Палитра юбилея и спорта */
+      --gold-light: #fde68a;
+      --gold-main: #d4af37;
+      --gold-dark: #b48608;
+      --gold-gradient: linear-gradient(135deg, #f5d061 0%, #d4af37 50%, #aa7c11 100%);
+      
+      --billiards: #10b981;       /* Изумрудный (бильярд) */
+      --billiards-glow: rgba(16, 185, 129, 0.18);
+      
+      --bowling: #f97316;         /* Оранжево-неоновый (боулинг) */
+      --bowling-glow: rgba(249, 115, 22, 0.18);
+
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 64px 0;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 88px 0;
+      }
+    }
+
+    /* Заголовки секций */
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-main);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    /* Анимация появления при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #0a0f1c;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--gold-main);
+    }
+
+    /* =========================================================
+       1. HERO SECTION (ПЕРВЫЙ ЭКРАН)
+       ========================================================= */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 0 64px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(249, 115, 22, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 60%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
+        var(--bg-dark);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Бейдж 50 лет */
+    .anniversary-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      padding: 14px 28px;
+      border-radius: var(--radius-lg);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.12);
+    }
+
+    .anniversary-number {
+      font-size: clamp(3rem, 9vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+    }
+
+    .anniversary-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .hero-company {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold-main);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    /* Плашки с датой и местом */
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: rgba(25, 35, 58, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .meta-pill svg {
+      width: 18px;
+      height: 18px;
+      color: var(--gold-main);
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* =========================================================
+       2. ПРИВЕТСТВЕННЫЙ БЛОК
+       ========================================================= */
+    .welcome-card {
+      background: linear-gradient(145deg, rgba(25, 35, 58, 0.9), rgba(19, 27, 46, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      max-width: 840px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .welcome-card {
+        padding: 48px 56px;
+      }
+    }
+
+    .welcome-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 18px;
+      color: var(--gold-main);
+    }
+
+    .welcome-text {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: #dbe4f0;
+      line-height: 1.75;
+    }
+
+    .welcome-sign {
+      margin-top: 22px;
+      font-weight: 700;
+      color: var(--gold-main);
+      font-size: 0.95rem;
+    }
+
+    /* =========================================================
+       3. ДИСЦИПЛИНЫ ТУРНИРА
+       ========================================================= */
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .disciplines-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sport-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sport-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .sport-card--billiards {
+      border-top: 3px solid var(--billiards);
+      background: radial-gradient(circle at top right, var(--billiards-glow), transparent 60%), var(--bg-card);
+    }
+
+    .sport-card--bowling {
+      border-top: 3px solid var(--bowling);
+      background: radial-gradient(circle at top right, var(--bowling-glow), transparent 60%), var(--bg-card);
+    }
+
+    .sport-icon-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .sport-card--billiards .sport-icon-wrap {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--billiards);
+    }
+
+    .sport-card--bowling .sport-icon-wrap {
+      background: rgba(249, 115, 22, 0.14);
+      color: var(--bowling);
+    }
+
+    .sport-card h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .sport-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .sport-list {
+      list-style: none;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+      font-size: 0.92rem;
+    }
+
+    .sport-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .sport-list li::before {
+      content: "✓";
+      font-weight: 800;
+      color: var(--gold-main);
+    }
+
+    /* Блок для болельщиков */
+    .supporters-banner {
+      margin-top: 24px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px dashed rgba(212, 175, 55, 0.4);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .supporters-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .supporters-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .supporters-info svg {
+      width: 36px;
+      height: 36px;
+      color: var(--gold-main);
+      flex-shrink: 0;
+    }
+
+    .supporters-info h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .supporters-info p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       4. ТАЙМИНГ (ПРОГРАММА ДНЯ)
+       ========================================================= */
+    .timeline {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold-main), rgba(212, 175, 55, 0.15));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 28px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      border: 3px solid var(--gold-main);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (min-width: 600px) {
+      .timeline-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .timeline-time {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-main);
+      min-width: 76px;
+    }
+
+    .timeline-content h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .timeline-content p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       5. ЛОКАЦИЯ И ДЕТАЛИ
+       ========================================================= */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .details-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .detail-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-card svg {
+      width: 30px;
+      height: 30px;
+      color: var(--gold-main);
+    }
+
+    .detail-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .detail-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .detail-card .btn {
+      margin-top: auto;
+      width: 100%;
+      min-height: 44px;
+      font-size: 0.9rem;
+    }
+
+    /* =========================================================
+       6. ФОРМА ПОДТВЕРЖДЕНИЯ УЧАСТИЯ (RSVP)
+       ========================================================= */
+    .rsvp-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, #1a253d 0%, #111829 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 32px 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 600px) {
+      .rsvp-box {
+        padding: 44px 42px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 15, 28, 0.75);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-main);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Радио-карточки выбора дисциплины */
+    .role-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .role-options {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .role-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .role-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 16px 12px;
+      border-radius: 12px;
+      background: rgba(10, 15, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: var(--transition);
+      height: 100%;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .role-card:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    .role-option input:checked + .role-card {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold-main);
+      color: var(--gold-light);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+    }
+
+    .role-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* =========================================================
+       7. ФУТЕР
+       ========================================================= */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #070b14;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-main);
+      margin-bottom: 6px;
+    }
+
+    .footer-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 28px;
+      font-size: 0.92rem;
+    }
+
+    .footer-contacts a {
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+      transition: var(--transition);
+    }
+
+    .footer-contacts a:hover {
+      color: var(--gold-main);
+      border-color: var(--gold-main);
+    }
+
+    /* =========================================================
+       МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 16, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-window {
+      background: var(--bg-surface);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 32px 26px;
+      text-align: center;
+      transform: scale(0.92);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .modal-backdrop.active .modal-window {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .modal-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--billiards);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-window h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-window p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-summary {
+      background: rgba(10, 15, 28, 0.6);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+      text-align: left;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-summary div {
+      margin-bottom: 4px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. ПЕРВЫЙ ЭКРАН (HERO)
+       ========================================================= -->
+  <header class="hero">
+    <div class="container hero-content">
+      <div class="anniversary-badge">
+        <span class="anniversary-number">50</span>
+        <span class="anniversary-label">Лет успеха</span>
+      </div>
+
+      <!-- ЗАМЕНИТЕ на название вашей организации -->
+      <div class="hero-company">[Название компании] приглашает</div>
+
+      <h1 class="hero-title">Юбилейная Спартакиада</h1>
+      <p class="hero-subtitle">
+        Отметим полувековой юбилей компании ярко, азартно и по-командному! Ждём вас на большом турнире по бильярду и боулингу.
+      </p>
+
+      <!-- ЗАМЕНИТЕ дату, время и место проведения -->
+      <div class="hero-meta">
+        <div class="meta-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>[25 мая, сбор в 14:00]</span>
+        </div>
+        <div class="meta-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>[Развлекательный клуб «Олимп», ул. Примерная, 10]</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#rsvp" class="btn btn-gold">
+          Принять участие
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#program" class="btn btn-outline">Программа дня</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. ПРИВЕТСТВЕННЫЙ БЛОК
+       ========================================================= -->
+  <section id="welcome">
+    <div class="container">
+      <div class="welcome-card reveal">
+        <!-- SVG Кубок -->
+        <svg class="welcome-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+
+        <h2 class="section-title" style="margin-bottom: 18px;">Полвека больших побед!</h2>
+        <p class="welcome-text">
+          Дорогие коллеги и друзья! За 50 лет работы мы вместе прошли большой путь, реализовали сотни сложных проектов и доказали, что главная сила нашей компании — это люди. В честь золотого юбилея мы хотим встретиться вне офисных кабинетов, чтобы зарядиться драйвом, поддержать друг друга у бильярдных столов и на дорожках боулинга и отлично провести время!
+        </p>
+        <!-- ЗАМЕНИТЕ подпись -->
+        <div class="welcome-sign">С уважением, руководство и оргкомитет [Название компании]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. ДИСЦИПЛИНЫ ТУРНИРА
+       ========================================================= -->
+  <section id="disciplines">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Спортивная программа</span>
+        <h2 class="section-title">Дисциплины Спартакиады</h2>
+      </div>
+
+      <div class="disciplines-grid">
+        <!-- Карточка: Бильярд -->
+        <article class="sport-card sport-card--billiards reveal">
+          <div class="sport-icon-wrap">
+            <!-- SVG Бильярдный шар и кий -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="3.5"/>
+              <path d="M12 10.5v.01"/>
+              <path d="M12 13.5v.01"/>
+            </svg>
+          </div>
+          <h3>Турнир по бильярду</h3>
+          <p class="sport-desc">
+            Искусство точности, выдержки и стратегии. Соревнования пройдут в дружеской атмосфере — уровень подготовки не имеет значения!
+          </p>
+          <ul class="sport-list">
+            <li>Формат: личный зачет (Американский пул / Русский бильярд)</li>
+            <li>Сетка на выбывание с утешительными партиями</li>
+            <li>Кубки, медали и юбилейные призы тройке лидеров</li>
+          </ul>
+        </article>
+
+        <!-- Карточка: Боулинг -->
+        <article class="sport-card sport-card--bowling reveal">
+          <div class="sport-icon-wrap">
+            <!-- SVG Боулинг (кегля и шар) -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="15" cy="14" r="6"/>
+              <circle cx="13.5" cy="12.5" r="0.7" fill="currentColor"/>
+              <circle cx="16.5" cy="12.5" r="0.7" fill="currentColor"/>
+              <circle cx="15" cy="15" r="0.7" fill="currentColor"/>
+              <path d="M7 20h3"/>
+              <path d="M6.5 14c-1-2.5-.5-5 1-6.5.5-.5.5-1.5 0-2.5-.4-.8 0-2 1-2s1.4 1.2 1 2c-.5 1-.5 2 0 2.5.8.8 1.3 2 1.4 3.2"/>
+            </svg>
+          </div>
+          <h3>Турнир по боулингу</h3>
+          <p class="sport-desc">
+            Максимум энергии, страйков и командного духа! Отличная возможность показать сплоченность своего подразделения.
+          </p>
+          <ul class="sport-list">
+            <li>Формат: командный (по 4–5 человек на дорожке) и личный зачет</li>
+            <li>2 зачетные серии игр, отдельный приз за «Лучший страйк»</li>
+            <li>Награждение команды-чемпиона и лучших игроков</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Блок для болельщиков -->
+      <div class="supporters-banner reveal">
+        <div class="supporters-info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <div>
+            <h4>Не планируете играть? Приходите болеть!</h4>
+            <p>Для группы поддержки подготовлены уютная лаунж-зона, праздничный фуршет, музыка и розыгрыш призов среди самых активных болельщиков.</p>
+          </div>
+        </div>
+        <a href="#rsvp" class="btn btn-outline" style="flex-shrink: 0;">Пойду болельщиком</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. ТАЙМИНГ МЕРОПРИЯТИЯ
+       ========================================================= -->
+  <section id="program">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Тайминг</span>
+        <h2 class="section-title">Программа дня</h2>
+      </div>
+
+      <!-- ЗАМЕНИТЕ время и пункты программы при необходимости -->
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">14:00</div>
+            <div class="timeline-content">
+              <h4>Сбор гостей и регистрация</h4>
+              <p>Welcome-фуршет, получение экипировки для боулинга и жеребьевка участников.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">14:30</div>
+            <div class="timeline-content">
+              <h4>Торжественное открытие Спартакиады</h4>
+              <p>Поздравительное слово к 50-летию компании, объявление правил и общее фото.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">15:00</div>
+            <div class="timeline-content">
+              <h4>Старт турниров по бильярду и боулингу</h4>
+              <p>Отборочные и финальные игры на дорожках и за столами, активная поддержка болельщиков.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">17:30</div>
+            <div class="timeline-content">
+              <h4>Праздничный фуршет и свободное общение</h4>
+              <p>Вкусные угощения, юбилейный торт и интерактивная викторина об истории компании.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-time">18:30</div>
+            <div class="timeline-content">
+              <h4>Награждение победителей</h4>
+              <p>Вручение юбилейных кубков, медалей и памятных подарков всем участникам.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. ЛОКАЦИЯ И ДЕТАЛИ
+       ========================================================= -->
+  <section id="details">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Полезная информация</span>
+        <h2 class="section-title">Где и как пройдёт встреча</h2>
+      </div>
+
+      <div class="details-grid">
+        <!-- Адрес -->
+        <div class="detail-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <h3>Место проведения</h3>
+          <!-- ЗАМЕНИТЕ адрес и ссылку на Яндекс/Google Карты -->
+          <p><strong>[Клуб «Олимп»]</strong><br>[г. Город, ул. Примерная, д. 10, 2 этаж]</p>
+          <a href="https://yandex.ru/maps/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Открыть на карте
+          </a>
+        </div>
+
+        <!-- Дресс-код -->
+        <div class="detail-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+          <h3>Дресс-код</h3>
+          <p>Удобная одежда в стиле <strong>Smart Casual</strong> или спортивно-праздничном формате. Для игроков в боулинг сменная специальная обувь выдается бесплатно на месте.</p>
+        </div>
+
+        <!-- Парковка и трансфер -->
+        <div class="detail-card reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+          <h3>Парковка и проезд</h3>
+          <!-- ЗАМЕНИТЕ информацию о парковке/трансфере -->
+          <p>На территории клуба доступна бесплатная охраняемая парковка (въезд по спискам участников). От станции метро [«Центральная»] — 7 минут пешком.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. ФОРМА ПОДТВЕРЖДЕНИЯ УЧАСТИЯ (RSVP)
+       ========================================================= -->
+  <section id="rsvp">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Регистрация</span>
+        <h2 class="section-title">Подтвердите ваше участие</h2>
+      </div>
+
+      <div class="rsvp-box reveal">
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label for="fullName" class="form-label">Ваше ФИО *</label>
+            <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Например: Иванов Иван Иванович" required>
+          </div>
+
+          <div class="form-group">
+            <label for="department" class="form-label">Отдел / Подразделение *</label>
+            <input type="text" id="department" name="department" class="form-control" placeholder="Например: Бухгалтерия / Отдел продаж" required>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Выберите формат участия *</span>
+            <div class="role-options">
+              <label class="role-option">
+                <input type="radio" name="role" value="Играю в бильярд" required>
+                <span class="role-card">
+                  <span class="role-emoji">🎱</span>
+                  <span>Играю в бильярд</span>
+                </span>
+              </label>
+
+              <label class="role-option">
+                <input type="radio" name="role" value="Играю в боулинг" checked>
+                <span class="role-card">
+                  <span class="role-emoji">🎳</span>
+                  <span>Играю в боулинг</span>
+                </span>
+              </label>
+
+              <label class="role-option">
+                <input type="radio" name="role" value="Буду болельщиком">
+                <span class="role-card">
+                  <span class="role-emoji">👏</span>
+                  <span>Буду болельщиком</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="comment" class="form-label">Комментарий (размер обуви для боулинга, пожелания)</label>
+            <textarea id="comment" name="comment" rows="3" class="form-control" placeholder="Например: Размер обуви 42, хочу в команду с коллегами из ИТ..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold submit-btn">
+            Отправить заявку на участие
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. ФУТЕР
+       ========================================================= -->
+  <footer>
+    <div class="container">
+      <!-- ЗАМЕНИТЕ название компании и контакты организатора -->
+      <div class="footer-brand">[Название компании] — 50 лет вместе</div>
+      <div class="footer-sub">По всем вопросам обращайтесь в организационный комитет:</div>
+      <div class="footer-contacts">
+        <span>Координатор: <strong>[Анна Смирнова]</strong></span>
+        <a href="tel:+79990000000">[+7 (999) 000-00-00]</a>
+        <a href="mailto:event@company.ru">[event@company.ru]</a>
+      </div>
